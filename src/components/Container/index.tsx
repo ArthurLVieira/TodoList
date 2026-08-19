@@ -1,6 +1,6 @@
 import Styles from './styles.module.css';
 
-type ContainerProps = {
+interface ContainerProps extends React.ButtonHTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
 };
 

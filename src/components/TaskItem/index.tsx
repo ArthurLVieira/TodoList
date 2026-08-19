@@ -32,8 +32,7 @@ export const TaskItem = ({
 
   const handleEditClick = () => {
     setEditText(text);
-    setIsEditing(false);
-    setIsEditing(false);
+    setIsEditing(true);
   };
 
   const handleSaveEdit = (newText: string) => {
@@ -66,6 +65,7 @@ export const TaskItem = ({
 
           {isEditing && (
             <EditModel
+            isOpen={isEditing}
               initialText={editText}
               onSave={handleSaveEdit}
               onCancel={handleCancelEdit}

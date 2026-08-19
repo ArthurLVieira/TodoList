@@ -3,6 +3,7 @@ import './styles/theme.css'
 import TaskList, { type Task } from './components/TaskList';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import TaskInput from './components/TaskInput';
+import { Form } from './components/Form';
 
 const App: React.FC = () => {
   const [tasks, setTasks] = useLocalStorage<Task[]>('tasks', []);
@@ -37,7 +38,7 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="app">
+    <Form>
       <h1>Lista de Tarefas</h1>
       <TaskInput onAdd={addTask} />
       <TaskList
@@ -46,7 +47,7 @@ const App: React.FC = () => {
         onDelete={deleteTask}
         onEdit={editTask}
       />
-    </div>
+    </Form>
   );
 };
 
