@@ -39,6 +39,7 @@ export const TaskItem = ({
   const handleSaveEdit = (newText: string) => {
     if(newText.trim() === '') return;
     onEdit(id, newText);
+    setIsEditing(false);
   };
 
   const handleCancelEdit = () => setIsEditing(false);
