@@ -16,7 +16,7 @@ interface TaskItemProps {
 export const TaskItem = ({
   id,
   text,
-  completed
+  completed,
   onToggle,
   onDelete,
   onEdit,
@@ -27,10 +27,10 @@ export const TaskItem = ({
   const handleToggle = () => onToggle(id);
 
   const handleDelete = () => {
-    window.confirm('Tem certeza que desea excluir essa tarefa?') ? onDelete(id) : undefined;
+    if(window.confirm('Tem certeza que desea excluir essa tarefa?')) onDelete(id);
   }
 
-  const handleEditClick = (newText: string) => {
+  const handleEditClick = () => {
     setEditText(text);
     setIsEditing(false);
     setIsEditing(false);

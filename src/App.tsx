@@ -1,33 +1,52 @@
 import './styles/global.css'
 import './styles/theme.css'
-import { Container } from './components/Container';
-import Button from './components/Button'
+import TaskList, { type Task } from './components/TaskList';
+import { useLocalStorage } from './hooks/useLocalStorage';
 import TaskInput from './components/TaskInput';
-import { useState } from 'react';
 
-function App() {
+const App: React.FC = () => {
+  const [tasks, setTasks] = useLocalStorage<Task[]>('tasks', []);
 
-  const [ tasks, setTasks ] = useState('');
+  const addTask = (text: string) => {
+    const newTask: Task = {
+      id: crypto.randomUUID(),
+      text,
+      completed: false,
+    };
+    setTasks([...tasks, newTask]);
+  };
 
-const handleAddTask = (text: string) => {
-  const newTask = { id: Date.now(), text, completed: false };
-  setTasks(prev => [...prev, newTask]);
-};
+  const toggleTask = (id: string) => {
+    setTasks(
+      tasks.map((task) =>
+        task.id === id ? { ...task, completed: !task.completed } : task
+      )
+    );
+  };
+
+  const deleteTask = (id: string) => {
+    setTasks(tasks.filter((task) => task.id !== id));
+  };
+
+  const editTask = (id: string, newText: string) => {
+    setTasks(
+      tasks.map((task) =>
+        task.id === id ? { ...task, text: newText } : task
+      )
+    );
+  };
 
   return (
-    <>
-      <Container>
-        <Button>
-          <p>Salvar</p>
-        </Button>
-      </Container>
-
-      <Container>
-        <TaskInput onAdd={handleAddTask} />
-      </Container>
-      
-    </>
+    <div className="app">
+      <h1>Lista de Tarefas</h1>
+      <TaskInput onAdd={addTask} />
+      <TaskList
+        tasks={tasks}
+        onToggle={toggleTask}
+        onDelete={deleteTask}
+        onEdit={editTask}
+      />
+    </div>
   );
-}
-
+};
 export default App;
