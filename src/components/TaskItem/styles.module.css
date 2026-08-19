@@ -1,0 +1,39 @@
+.taskItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1 rem;
+    background-color: var(-gray-800);
+    border-bottom: 1px solid var(--gray-600);
+    border-radius: 4px;
+    margin-bottom: 0.5rem;
+    transition: background-color 0.2s;
+}
+
+.taskItem:hover {
+    background-color: var(--gray-700);
+}
+
+.content {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex: 1;
+}
+
+.text {
+    font-size: 1rem;
+    color: var(--text-default);
+    word-break: break-word;
+}
+
+.completed text {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+
+.actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
