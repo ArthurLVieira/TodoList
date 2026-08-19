@@ -1,5 +1,5 @@
 import React from 'react';
-import styles from './styles.module.css';
+import Styles from './styles.module.css';
 
 type ButtonVariant = 'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info';
 type ButtonSize = 'sm' | 'md' | 'lg';
@@ -20,10 +20,10 @@ const Button: React.FC<ButtonProps> = ({
   ...rest
 }) => {
   const classNames = [
-    styles.button,
-    styles[variant],
-    styles[size],
-    fullWidth ? styles.fullWidth : '',
+    Styles.button,
+    Styles[variant],
+    Styles[size],
+    fullWidth ? Styles.fullWidth : '',
     className,
   ].filter(Boolean).join(' ');
 
